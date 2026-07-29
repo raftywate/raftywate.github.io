@@ -1015,6 +1015,7 @@
             <div class="project-col-label">Built</div>
             <ul>
               <li>Docker sandboxing per submission, 512MB RAM, 1.5 vCPU, 128 PID cap</li>
+              <li>Tiered execution engine: local warm-container fast path for C++ with automatic failover to a self-hosted Judge0 instance on Oracle Cloud (OCI)</li>
               <li>Async submission queue via <code>Channel&lt;Guid&gt;</code>, bounded to 1,000 concurrent jobs</li>
               <li>9-state submission lifecycle with JWT auth (HMAC-SHA256) and OTP email verification</li>
               <li>11-entity normalized schema with composite indexing for O(log n) leaderboard queries</li>
@@ -1023,6 +1024,7 @@
           <div class="project-col">
             <div class="project-col-label">Hard parts</div>
             <ul>
+              <li>Designing a fallback path so a Judge0/OCI outage doesn't take down code execution entirely</li>
               <li>Keeping the queue non-blocking under concurrent submission bursts</li>
               <li>Enforcing sandbox limits without starving legitimate long-running submissions</li>
               <li>Designing 3-tier rate limiting that's strict enough to matter, loose enough to not annoy real users
@@ -1033,7 +1035,7 @@
         <div class="project-stack">
           <span class="stack-chip">ASP.NET Core 8</span><span class="stack-chip">Angular 20</span>
           <span class="stack-chip">PostgreSQL</span><span class="stack-chip">Docker</span>
-          <span class="stack-chip">JWT</span>
+          <span class="stack-chip">Oracle Cloud (OCI)</span><span class="stack-chip">JWT</span>
         </div>
       </div>
 
