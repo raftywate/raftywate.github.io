@@ -23,9 +23,6 @@
   <meta name="twitter:description"
     content="Backend engineer from Bengaluru building distributed systems and scalable backend architecture.">
 
-  <!-- Theme-color for mobile browser chrome (updated dynamically by JS) -->
-  <meta name="theme-color" id="meta-theme-color" content="#0A0C10">
-
   <!-- FOUC fix: apply saved theme before first paint -->
   <script>
     (function () {
@@ -128,6 +125,7 @@
       top: 0;
       z-index: 50;
       background: var(--nav-bg);
+      -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       transition: background 0.2s ease, border-color 0.2s ease;
@@ -976,7 +974,7 @@
           <div class="exp-dates">2025 — Present · Bengaluru</div>
         </div>
         <div class="uptime-bar">
-          <div class="uptime-fill" style="width: 100%"></div>
+          <div class="uptime-fill"></div>
         </div>
         <ul class="exp-bullets">
           <li>Backend development in ASP.NET Core, building and maintaining REST APIs for an existing production
@@ -1053,9 +1051,9 @@
           </div>
         </div>
         <p class="project-desc">
-          A URL shortener built around the problem that actually matters at scale: what happens to
-          your keyspace when a node joins or leaves. Consistent hashing keeps redistribution small
-          instead of catastrophic.
+          A URL shortener built around the problem that actually matters at scale: what happens to your keyspace 
+          when a node joins or leaves. Consistent hashing keeps redistribution small instead of catastrophic.
+          ShardLink cuts it from 75% down to 29%
         </p>
         <div class="project-cols">
           <div class="project-col">
