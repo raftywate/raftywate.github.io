@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" id="meta-theme-color" content="#0A0C10">
   <title>Abhishek — Backend Engineer · Distributed Systems</title>
   <meta name="description"
     content="Abhishek — backend engineer from Bengaluru, India, building distributed systems, sandboxed execution platforms, and scalable backend architecture with Java, C#, Spring Boot, ASP.NET Core, PostgreSQL, Redis and Docker.">
@@ -1121,8 +1122,8 @@
         mouseX = e.clientX;
         mouseY = e.clientY;
         if (!isVisible) {
-          dot.style.opacity = '1';
-          ring.style.opacity = '1';
+          if (dot) dot.style.opacity = '1';
+          if (ring) ring.style.opacity = '1';
           isVisible = true;
         }
       }, { passive: true });
@@ -1131,21 +1132,21 @@
         ringX += (mouseX - ringX) * 0.15;
         ringY += (mouseY - ringY) * 0.15;
         
-        dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate3d(-50%, -50%, 0)`;
-        ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate3d(-50%, -50%, 0)`;
+        if (dot) dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate3d(-50%, -50%, 0)`;
+        if (ring) ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate3d(-50%, -50%, 0)`;
         
         requestAnimationFrame(animateCursor);
       }
       animateCursor();
       
       document.addEventListener('mouseleave', () => {
-        dot.style.opacity = '0';
-        ring.style.opacity = '0';
+        if (dot) dot.style.opacity = '0';
+        if (ring) ring.style.opacity = '0';
         isVisible = false;
       });
       document.addEventListener('mouseenter', () => {
-        dot.style.opacity = '1';
-        ring.style.opacity = '1';
+        if (dot) dot.style.opacity = '1';
+        if (ring) ring.style.opacity = '1';
         isVisible = true;
       });
 
@@ -1172,9 +1173,11 @@
       root.setAttribute('data-theme', isDark ? 'dark' : 'light');
       ['light', 'dark', 'system'].forEach(id => {
         const btn = document.getElementById('theme-' + id);
-        const active = id === pref;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-pressed', active);
+        if (btn) {
+          const active = id === pref;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active);
+        }
       });
     }
 
@@ -1185,7 +1188,10 @@
 
     // Sync theme-color meta for mobile browser chrome
     function syncThemeColor(dark) {
-      document.getElementById('meta-theme-color').setAttribute('content', dark ? '#0A0C10' : '#F5F6FA');
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) {
+        meta.setAttribute('content', dark ? '#0A0C10' : '#F5F6FA');
+      }
     }
 
     // Apply saved or default (system) on load
@@ -1193,9 +1199,12 @@
     applyTheme(_saved);
     syncThemeColor(_saved === 'dark' || (_saved === 'system' && mq.matches));
 
-    document.getElementById('theme-light').addEventListener('click', () => { setTheme('light'); syncThemeColor(false); });
-    document.getElementById('theme-dark').addEventListener('click', () => { setTheme('dark'); syncThemeColor(true); });
-    document.getElementById('theme-system').addEventListener('click', () => { setTheme('system'); syncThemeColor(mq.matches); });
+    const btnLight = document.getElementById('theme-light');
+    if (btnLight) btnLight.addEventListener('click', () => { setTheme('light'); syncThemeColor(false); });
+    const btnDark = document.getElementById('theme-dark');
+    if (btnDark) btnDark.addEventListener('click', () => { setTheme('dark'); syncThemeColor(true); });
+    const btnSystem = document.getElementById('theme-system');
+    if (btnSystem) btnSystem.addEventListener('click', () => { setTheme('system'); syncThemeColor(mq.matches); });
 
     // Re-apply when OS preference changes (only matters in system mode)
     mq.addEventListener('change', () => {
@@ -1205,53 +1214,61 @@
 
     // ---- Live IST clock ----
     function updateClock() {
+      const el = document.getElementById('ist-clock');
+      if (!el) return;
       const now = new Date();
       const ist = new Intl.DateTimeFormat('en-IN', {
-        hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata'
+        hour: '2-digit', minute: '2-digit', hour12: false, hourCycle: 'h23', timeZone: 'Asia/Kolkata'
       }).format(now);
-      document.getElementById('ist-clock').textContent = ist;
+      el.textContent = ist;
     }
     updateClock();
-    setInterval(updateClock, 30000);
+    setInterval(updateClock, 10000);
 
     // ---- Dynamic Year ----
-    document.getElementById('current-year').textContent = new Date().getFullYear();
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     // Scroll-to-top visibility
     const scrollBtn = document.getElementById('nav-up');
     function updateScrollBtn() {
+      if (!scrollBtn) return;
       const show = window.scrollY > 200;
       scrollBtn.style.opacity = show ? '1' : '0';
       scrollBtn.style.pointerEvents = show ? 'auto' : 'none';
     }
-    window.addEventListener('scroll', updateScrollBtn, { passive: true });
-    updateScrollBtn();
+    if (scrollBtn) {
+      window.addEventListener('scroll', updateScrollBtn, { passive: true });
+      updateScrollBtn();
+    }
 
     // Hash ring nodes
     const ringNodes = ["auth", "redirect", "cache", "analytics", "shard-01", "shard-02"];
     const g = document.getElementById('ring-nodes');
-    const cx = 130, cy = 130, r = 100;
-    ringNodes.forEach((label, i) => {
-      const angle = (i / ringNodes.length) * 2 * Math.PI - Math.PI / 2;
-      const x = cx + r * Math.cos(angle);
-      const y = cy + r * Math.sin(angle);
-      const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("r", 4.5);
-      dot.setAttribute("fill", i % 2 === 0 ? "#5B8DEF" : "#E8A33D");
-      g.appendChild(dot);
-      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-      line.setAttribute("x1", cx); line.setAttribute("y1", cy);
-      line.setAttribute("x2", x); line.setAttribute("y2", y);
-      line.setAttribute("stroke", "#1a1e28"); line.setAttribute("stroke-width", "1");
-      g.insertBefore(line, dot);
-      const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      const tx = cx + (r + 18) * Math.cos(angle);
-      const ty = cy + (r + 18) * Math.sin(angle);
-      text.setAttribute("x", tx); text.setAttribute("y", ty);
-      text.setAttribute("text-anchor", "middle"); text.setAttribute("dominant-baseline", "middle");
-      text.textContent = label;
-      g.appendChild(text);
-    });
+    if (g) {
+      const cx = 130, cy = 130, r = 100;
+      ringNodes.forEach((label, i) => {
+        const angle = (i / ringNodes.length) * 2 * Math.PI - Math.PI / 2;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("r", 4.5);
+        dot.setAttribute("fill", i % 2 === 0 ? "#5B8DEF" : "#E8A33D");
+        g.appendChild(dot);
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", cx); line.setAttribute("y1", cy);
+        line.setAttribute("x2", x); line.setAttribute("y2", y);
+        line.setAttribute("stroke", "#1a1e28"); line.setAttribute("stroke-width", "1");
+        g.insertBefore(line, dot);
+        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        const tx = cx + (r + 18) * Math.cos(angle);
+        const ty = cy + (r + 18) * Math.sin(angle);
+        text.setAttribute("x", tx); text.setAttribute("y", ty);
+        text.setAttribute("text-anchor", "middle"); text.setAttribute("dominant-baseline", "middle");
+        text.textContent = label;
+        g.appendChild(text);
+      });
+    }
   </script>
 
 </body>
