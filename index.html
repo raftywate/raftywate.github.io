@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" id="meta-theme-color" content="#0e1014">
+  <meta name="theme-color" id="meta-theme-color" content="#0c1210">
   <title>Abhishek Kumar Gupta — Backend Engineer</title>
   <meta name="description"
     content="Abhishek Kumar Gupta — backend engineer from Bengaluru, India, building distributed systems, low-latency sandboxed execution platforms, and scalable backend architecture with C++, Java, C#, Spring Boot, ASP.NET Core 8, PostgreSQL, SQL Server, Redis, Kafka, and Docker.">
@@ -40,44 +40,44 @@
     rel="stylesheet">
   <style>
     :root {
-      --bg: #0e1014;
-      --surface: #14171d;
-      --surface-elevated: #1b1f27;
-      --nav-bg: rgba(20, 23, 29, 0.78);
+      --bg: #0c1210;
+      --surface: #121b17;
+      --surface-elevated: #18241f;
+      --nav-bg: rgba(18, 27, 23, 0.80);
       --border: rgba(255, 255, 255, 0.085);
       --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f8fafc;
-      --muted: #9ca3af;
-      --dim: #6b7280;
-      --cta-bg: #f8fafc;
-      --cta-text: #0e1014;
-      --cta-hover: #e2e8f0;
+      --text: #f3f7f5;
+      --muted: #9eb3aa;
+      --dim: #667b72;
+      --cta-bg: #f3f7f5;
+      --cta-text: #0c1210;
+      --cta-hover: #dce6e1;
       --green: #22c55e;
       --green-bg: rgba(34, 197, 94, 0.12);
       --green-border: rgba(34, 197, 94, 0.25);
       --signal: #5b8def;
       --amber: #f59e0b;
       --amber-dim: rgba(245, 158, 11, 0.16);
-      --grain-opacity: 0.048;
-      --grid-dot: rgba(148, 163, 184, 0.18);
+      --grain-opacity: 0.05;
+      --grid-dot: rgba(134, 239, 172, 0.09);
       --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.42);
       --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     }
 
     [data-theme="light"] {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --surface-elevated: #eef0f4;
-      --nav-bg: rgba(255, 255, 255, 0.82);
-      --border: rgba(15, 23, 42, 0.08);
-      --border-strong: rgba(15, 23, 42, 0.16);
-      --text: #0f172a;
-      --muted: #475569;
-      --dim: #64748b;
-      --cta-bg: #0f172a;
-      --cta-text: #f8fafc;
-      --cta-hover: #1e293b;
+      --bg: #f2f6f3;
+      --surface: #fbfdfc;
+      --surface-elevated: #e7efe9;
+      --nav-bg: rgba(251, 253, 252, 0.84);
+      --border: rgba(12, 28, 20, 0.09);
+      --border-strong: rgba(12, 28, 20, 0.18);
+      --text: #0c1913;
+      --muted: #42594e;
+      --dim: #677d72;
+      --cta-bg: #0c1913;
+      --cta-text: #f2f6f3;
+      --cta-hover: #172d22;
       --green: #16a34a;
       --green-bg: rgba(22, 163, 74, 0.1);
       --green-border: rgba(22, 163, 74, 0.25);
@@ -85,8 +85,8 @@
       --amber: #d97706;
       --amber-dim: rgba(217, 119, 6, 0.14);
       --grain-opacity: 0.025;
-      --grid-dot: rgba(15, 23, 42, 0.12);
-      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --grid-dot: rgba(16, 48, 32, 0.09);
+      --shadow-card: 0 10px 28px rgba(12, 28, 20, 0.06);
     }
 
     *,
@@ -114,7 +114,7 @@
       min-height: 100vh;
     }
 
-    /* Obsidian blueprint dot-grid (fades softly) + matte film-grain + ambient glow */
+    /* Even monotonic obsidian dot-grid + matte film-grain across entire viewport */
     .bg-grid {
       position: fixed;
       inset: 0;
@@ -122,8 +122,6 @@
       z-index: 0;
       background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
       background-size: 24px 24px;
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 42%, transparent 76%);
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 42%, transparent 76%);
     }
 
     .bg-grain {
@@ -133,22 +131,6 @@
       z-index: 1;
       opacity: var(--grain-opacity);
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    .bg-glow {
-      position: fixed;
-      top: -180px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 920px;
-      height: 440px;
-      background: radial-gradient(ellipse at center, rgba(91, 141, 239, 0.08) 0%, rgba(91, 141, 239, 0) 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    [data-theme="light"] .bg-glow {
-      background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.05) 0%, rgba(37, 99, 235, 0) 70%);
     }
 
     a {
@@ -219,13 +201,15 @@
       transition: color 0.15s, background 0.15s;
     }
 
-    .nav-link:hover {
+    .nav-link:hover,
+    .nav-link.active {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
     }
 
-    [data-theme="light"] .nav-link:hover {
-      background: rgba(0, 0, 0, 0.05);
+    [data-theme="light"] .nav-link:hover,
+    [data-theme="light"] .nav-link.active {
+      background: rgba(0, 0, 0, 0.06);
     }
 
     .nav-cta {
@@ -268,6 +252,17 @@
       background: rgba(255, 255, 255, 0.05);
     }
 
+    @media (max-width: 640px) {
+      .floating-nav-wrap {
+        top: auto;
+        bottom: 14px;
+      }
+
+      .hero {
+        padding: 58px 0 44px;
+      }
+    }
+
     @media (max-width: 520px) {
       .floating-nav {
         padding: 5px 6px 5px 10px;
@@ -307,7 +302,7 @@
       width: 72px;
       height: 72px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #222733, #14171d);
+      background: linear-gradient(135deg, #18241f, #121b17);
       border: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
@@ -322,7 +317,7 @@
     }
 
     [data-theme="light"] .avatar-ring {
-      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+      background: linear-gradient(135deg, #e7efe9, #dce7df);
     }
 
     .avatar-inner {
@@ -724,13 +719,12 @@
     }
 
     .proj-banner {
-      height: 175px;
-      padding: 18px;
+      min-height: 192px;
+      padding: 16px;
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
       position: relative;
-      overflow: hidden;
     }
 
     .proj-banner--purple {
@@ -743,11 +737,11 @@
 
     .proj-preview-window {
       width: 100%;
-      height: 100%;
+      min-height: 160px;
       background: #0d1016;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 14px;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
@@ -755,14 +749,13 @@
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
       color: #fafafa;
       position: relative;
-      overflow: hidden;
     }
 
     .proj-preview-main {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      height: 100%;
+      gap: 10px;
       min-width: 0;
     }
 
@@ -774,42 +767,54 @@
       opacity: 0.95;
     }
 
+    @media (max-width: 420px) {
+      .proj-preview-diagram svg {
+        width: 68px;
+        height: 68px;
+      }
+    }
+
     .proj-preview-kicker {
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 10px;
       color: #a1a1aa;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .proj-preview-title {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-top: 2px;
+      line-height: 1.2;
     }
 
     .proj-preview-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #a1a1aa;
-      margin-top: 4px;
+      margin-top: 3px;
+      line-height: 1.35;
     }
 
     .proj-preview-metrics {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-top: 10px;
     }
 
     .proj-preview-pill {
       font-family: var(--mono);
-      font-size: 10.5px;
-      padding: 2px 8px;
+      font-size: 10px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: #e4e4e7;
+      white-space: nowrap;
     }
 
     .proj-body {
@@ -899,58 +904,96 @@
       transform: translateX(2px);
     }
 
+    .proj-stack-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+
+    [data-theme="light"] .proj-stack-pill {
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    .proj-stack-pill::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--signal);
+    }
+
     /* ---------- About & Education ---------- */
     .about-grid {
       display: grid;
-      grid-template-columns: 180px 1fr;
+      grid-template-columns: 240px 1fr;
       gap: 28px;
       align-items: start;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .about-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .about-card-visual {
-      position: relative;
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .profile-terminal {
+      background: #0b0d12;
+      border: 1px solid var(--border-strong);
       border-radius: 14px;
-      padding: 20px;
+      overflow: hidden;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.65;
+      color: #cbd5e1;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    [data-theme="light"] .profile-terminal {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    .profile-terminal-bar {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      aspect-ratio: 1 / 1;
-    }
-
-    .about-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 2;
-    }
-
-    .about-monogram {
-      font-family: var(--mono);
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -1px;
-      color: var(--text);
-    }
-
-    .about-monogram-sub {
-      font-family: var(--mono);
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 11px;
-      color: var(--dim);
-      margin-top: 6px;
+      color: #94a3b8;
     }
+
+    .terminal-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .terminal-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.35);
+    }
+
+    .profile-terminal-body {
+      padding: 14px;
+      white-space: pre-wrap;
+    }
+
+    .t-key { color: #7dd3fc; }
+    .t-str { color: #86efac; }
+    .t-num { color: #fcd34d; }
+    .t-punct { color: #64748b; }
 
     .about-name {
       font-size: 20px;
@@ -1178,53 +1221,140 @@
       color: var(--text);
     }
 
-    /* ---------- FAQ Accordion ---------- */
-    .faq-list {
-      border-top: 1px solid var(--border);
+    /* ---------- Command Palette (Ctrl+K / Cmd+K) ---------- */
+    .cmd-trigger {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s, transform 0.15s;
     }
 
-    .faq-item {
+    .cmd-trigger:hover {
+      color: var(--text);
+      border-color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 640px) {
+      .cmd-trigger {
+        display: none;
+      }
+    }
+
+    .cmd-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12vh 18px 20px;
+    }
+
+    .cmd-backdrop.open {
+      display: flex;
+    }
+
+    .cmd-dialog {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    .cmd-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--border);
     }
 
-    .faq-item summary {
-      list-style: none;
-      padding: 16px 4px;
+    .cmd-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--sans);
       font-size: 14.5px;
-      font-weight: 500;
       color: var(--text);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      transition: color 0.15s;
     }
 
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-chevron {
+    .cmd-input::placeholder {
       color: var(--dim);
-      transition: transform 0.2s;
-      flex-shrink: 0;
     }
 
-    .faq-item[open] .faq-chevron {
-      transform: rotate(180deg);
-      color: var(--text);
+    .cmd-esc {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--dim);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
     }
 
-    .faq-answer {
-      padding: 0 4px 16px;
-      font-size: 13.8px;
+    .cmd-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 6px;
+    }
+
+    .cmd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
       color: var(--muted);
-      line-height: 1.65;
+      font-size: 13.5px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
     }
 
-    .faq-answer strong {
+    .cmd-item:hover,
+    .cmd-item.active {
+      background: var(--surface-elevated);
       color: var(--text);
+    }
+
+    .cmd-item-hint {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+    }
+
+    .cmd-empty {
+      padding: 22px 14px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--dim);
     }
 
     /* ---------- Bottom CTA Box ---------- */
@@ -1262,6 +1392,12 @@
       color: var(--dim);
       position: relative;
       z-index: 2;
+    }
+
+    @media (max-width: 640px) {
+      footer {
+        padding-bottom: 96px;
+      }
     }
 
     /* ---------- Project Details Modal ---------- */
@@ -1448,6 +1584,8 @@
       .nav-link,
       .nav-cta,
       .nav-theme-btn,
+      .cmd-trigger,
+      .cmd-item,
       .btn-primary,
       .btn-secondary,
       .social-icon-btn,
@@ -1481,7 +1619,6 @@
   <div class="custom-cursor dot" id="custom-dot"></div>
   <div class="custom-cursor ring" id="custom-ring"></div>
   <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
   <div class="bg-grain" aria-hidden="true"></div>
 
   <!-- Floating Glass Pill Navigation -->
@@ -1491,7 +1628,7 @@
       <a class="nav-link" href="#experience">Work</a>
       <a class="nav-link" href="#projects">Projects</a>
       <a class="nav-link nav-hide-xs" href="#about">About</a>
-      <a class="nav-cta" href="mailto:raftywate@gmail.com">
+      <a class="nav-cta" href="#contact">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -1543,8 +1680,9 @@
         </h1>
 
         <p class="hero-sub">
-          aka <strong>raftywate</strong> — building distributed systems, low-latency container sandboxes, and scalable
-          backend infrastructure that holds up under concurrency and load.
+          <strong>Distributed Systems · Low-Latency APIs · Java, C#, PostgreSQL, Kafka</strong> — building reliable
+          backend infrastructure, container sandboxes, and data-intensive services that hold up under concurrency and
+          scale.
         </p>
 
         <div class="hero-actions">
@@ -1656,7 +1794,6 @@
     <section class="block" id="experience">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Featured</div>
           <h2 class="section-title">Experience</h2>
         </div>
 
@@ -1708,7 +1845,6 @@
     <section class="block" id="projects">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Featured</div>
           <h2 class="section-title">Projects</h2>
         </div>
 
@@ -1719,7 +1855,7 @@
               <div class="proj-preview-window">
                 <div class="proj-preview-main">
                   <div>
-                    <div class="proj-preview-kicker">Consistent Hashing · Kafka · Claude</div>
+                    <div class="proj-preview-kicker">Hashing · Kafka · Claude</div>
                     <div class="proj-preview-title">ShardLink</div>
                     <div class="proj-preview-sub">Sharded URL shortener &amp; AI ops</div>
                   </div>
@@ -1729,7 +1865,7 @@
                   </div>
                 </div>
                 <div class="proj-preview-diagram" aria-hidden="true">
-                  <svg width="92" height="92" viewBox="0 0 100 100">
+                  <svg width="84" height="84" viewBox="0 0 100 100">
                     <circle cx="50" cy="50" r="34" fill="none" stroke="rgba(168,85,247,0.35)" stroke-width="1.5"
                       stroke-dasharray="3 3" />
                     <line x1="50" y1="50" x2="50" y2="16" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
@@ -1780,7 +1916,7 @@
               </p>
 
               <div class="proj-footer">
-                <span class="status-pill">All Systems Operational</span>
+                <span class="proj-stack-pill">Java · Spring Boot · Kafka</span>
                 <button class="view-details-btn" type="button" data-modal="modal-shardlink">
                   View Details
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1799,7 +1935,7 @@
               <div class="proj-preview-window">
                 <div class="proj-preview-main">
                   <div>
-                    <div class="proj-preview-kicker">Warm Docker · Channel · Roslyn</div>
+                    <div class="proj-preview-kicker">Docker · Channel · Roslyn</div>
                     <div class="proj-preview-title">Compylr</div>
                     <div class="proj-preview-sub">Low-latency code execution judge</div>
                   </div>
@@ -1809,20 +1945,20 @@
                   </div>
                 </div>
                 <div class="proj-preview-diagram" aria-hidden="true">
-                  <svg width="92" height="92" viewBox="0 0 100 100">
-                    <rect x="8" y="12" width="84" height="20" rx="5" fill="#161b26" stroke="#38bdf8"
+                  <svg width="84" height="84" viewBox="0 0 100 100">
+                    <rect x="6" y="10" width="88" height="21" rx="5" fill="#161b26" stroke="#38bdf8"
                       stroke-width="1.2" />
-                    <text x="50" y="25" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5"
+                    <text x="50" y="23.5" text-anchor="middle" font-family="JetBrains Mono" font-size="8"
                       fill="#e2e8f0">Channel&lt;Guid&gt;</text>
-                    <line x1="50" y1="32" x2="50" y2="42" stroke="#64748b" stroke-width="1.2" />
-                    <rect x="8" y="42" width="84" height="20" rx="5" fill="#161b26" stroke="#22c55e"
+                    <line x1="50" y1="31" x2="50" y2="40" stroke="#64748b" stroke-width="1.2" />
+                    <rect x="6" y="40" width="88" height="21" rx="5" fill="#161b26" stroke="#22c55e"
                       stroke-width="1.2" />
-                    <text x="50" y="55" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5"
-                      fill="#e2e8f0">Warm Sandbox</text>
-                    <line x1="50" y1="62" x2="50" y2="72" stroke="#64748b" stroke-width="1.2" />
-                    <rect x="8" y="72" width="84" height="18" rx="5" fill="#161b26" stroke="rgba(148,163,184,0.35)"
+                    <text x="50" y="53.5" text-anchor="middle" font-family="JetBrains Mono" font-size="8"
+                      fill="#e2e8f0">Docker Pool</text>
+                    <line x1="50" y1="61" x2="50" y2="70" stroke="#64748b" stroke-width="1.2" />
+                    <rect x="6" y="70" width="88" height="20" rx="5" fill="#161b26" stroke="rgba(148,163,184,0.35)"
                       stroke-width="1" />
-                    <text x="50" y="84" text-anchor="middle" font-family="JetBrains Mono" font-size="7"
+                    <text x="50" y="83" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5"
                       fill="#94a3b8">Judge0 Failover</text>
                   </svg>
                 </div>
@@ -1860,7 +1996,7 @@
               </p>
 
               <div class="proj-footer">
-                <span class="status-pill">All Systems Operational</span>
+                <span class="proj-stack-pill">C# · .NET 8 · Docker</span>
                 <button class="view-details-btn" type="button" data-modal="modal-compylr">
                   View Details
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1880,15 +2016,22 @@
     <section class="block" id="about">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Yours Truly</div>
           <h2 class="section-title">About Me</h2>
         </div>
 
         <div class="about-grid">
-          <div class="about-card-visual">
-            <img class="about-photo" src="avatar.jpg" alt="Abhishek Kumar Gupta" onerror="this.style.display='none'">
-            <div class="about-monogram">&gt;_</div>
-            <div class="about-monogram-sub">raftywate · BLR</div>
+          <div class="profile-terminal" aria-label="Developer profile summary">
+            <div class="profile-terminal-bar">
+              <span class="terminal-dots"><span></span><span></span><span></span></span>
+              <span>profile.json</span>
+            </div>
+            <div class="profile-terminal-body"><span class="t-punct">{</span>
+  <span class="t-key">"role"</span>: <span class="t-str">"SDE @ LTM"</span>,
+  <span class="t-key">"focus"</span>: <span class="t-str">"Backend &amp; AI"</span>,
+  <span class="t-key">"city"</span>: <span class="t-str">"Bengaluru, IN"</span>,
+  <span class="t-key">"lc_solved"</span>: <span class="t-num">1540</span>,
+  <span class="t-key">"lc_rating"</span>: <span class="t-num">1734</span>
+<span class="t-punct">}</span></div>
           </div>
 
           <div>
@@ -1926,7 +2069,6 @@
     <section class="block" id="learning">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Learning in Public</div>
           <h2 class="section-title">AI Systems Engineering Track</h2>
           <p class="section-sub">
             Actively expanding my distributed backend foundation (Java/Spring Boot, SQL, Kafka, Docker) into
@@ -2045,7 +2187,6 @@
     <section class="block" id="activity">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-kicker">Open Source &amp; Commits</div>
           <h2 class="section-title">GitHub</h2>
         </div>
 
@@ -2068,103 +2209,14 @@
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="block" id="faq">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-kicker">Quick Answers</div>
-          <h2 class="section-title">FAQ</h2>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>
-              Who is Abhishek Kumar Gupta?
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </summary>
-            <div class="faq-answer">
-              A Software Engineer at <strong>LTM (formerly LTIMindtree)</strong> based in Bengaluru, specializing in
-              distributed systems, high-throughput backend APIs (<strong>Java / Spring Boot</strong> and
-              <strong>C# / ASP.NET Core 8</strong>), database performance, and container sandboxing.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              What impact has Abhishek had at LTM?
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </summary>
-            <div class="faq-answer">
-              Cut shift-report latency by <strong>~55% (3.4s → 1.5s)</strong> on multi-million-row SQL Server tables,
-              automated shop-floor tracking across <strong>6+ assembly lines</strong>, raised backend test coverage from
-              <strong>62.5% to 88%</strong> (Angular <strong>55% → 90.5%</strong>), and resolved <strong>150+</strong>
-              SonarQube defects.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              What technologies does Abhishek work with?
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </summary>
-            <div class="faq-answer">
-              <strong>Languages:</strong> C++, Java, C#, SQL. <strong>Backend &amp; Systems:</strong> Spring Boot,
-              ASP.NET Core 8, EF Core, Redis, Kafka, Consistent Hashing. <strong>Infra &amp; Testing:</strong>
-              PostgreSQL, SQL Server, Docker, GitHub Actions, Linux, xUnit, Moq, pytest, SonarQube, and Claude API
-              tool-calling / evals.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              Where did Abhishek study &amp; what are his competitive programming stats?
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </summary>
-            <div class="faq-answer">
-              Graduated in June 2025 from <strong>Graphic Era University</strong> with a B.Tech in Computer Science and
-              Engineering (<strong>8.88 / 10.00 CGPA</strong>). Solved <strong>1,540+ problems on LeetCode</strong>
-              with a <strong>1,734 max rating</strong>.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              How can I contact or hire Abhishek?
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </summary>
-            <div class="faq-answer">
-              Email <a href="mailto:raftywate@gmail.com" style="text-decoration: underline;">raftywate@gmail.com</a> or
-              connect on
-              <a href="https://linkedin.com/in/raftywate" target="_blank" rel="noopener"
-                style="text-decoration: underline;">LinkedIn</a>. Open to SDE-1 and backend engineering roles.
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
     <!-- Bottom Dashed CTA -->
     <section class="block" id="contact">
       <div class="wrap">
         <div class="bottom-cta-box">
-          <div class="bottom-cta-text">Hey, you scrolled this far, let's talk.</div>
+          <div class="bottom-cta-text">Hey, since you are here, let's talk?</div>
           <div class="bottom-cta-actions">
             <a class="btn-primary" href="mailto:raftywate@gmail.com">Email me</a>
+            <button class="btn-secondary" id="copy-email-btn" type="button">Copy email</button>
             <a class="btn-secondary" data-track="resume_click"
               href="https://drive.google.com/file/d/1x65TaKVVpKkmjh3DUDb0-S8IiPpO5V_s/view?usp=sharing" target="_blank"
               rel="noopener">Resume / CV</a>
@@ -2175,6 +2227,17 @@
   </main>
 
   <footer>building for scale, one system at a time — raftywate, <span id="current-year">2026</span></footer>
+
+  <!-- Bottom-left Command Palette Trigger -->
+  <button class="cmd-trigger" id="cmd-open" type="button" title="Quick commands (Ctrl+K)"
+    aria-label="Open command palette">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="4 17 10 11 4 5" />
+      <line x1="12" y1="19" x2="20" y2="19" />
+    </svg>
+    <span id="cmd-shortcut-label">Ctrl+K</span>
+  </button>
 
   <!-- Modal: ShardLink -->
   <div class="modal-backdrop" id="modal-shardlink" role="dialog" aria-modal="true"
@@ -2305,8 +2368,25 @@
     </div>
   </div>
 
+  <!-- Command Palette -->
+  <div class="cmd-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" style="color: var(--dim); flex-shrink: 0;">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input class="cmd-input" id="cmd-input" type="text" placeholder="Type a command or jump to section..."
+          autocomplete="off" spellcheck="false">
+        <span class="cmd-esc">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
   <script>
-    // ---- Theme Toggle ----
+    // ---- Theme Toggle (Midnight Pine Dark / Sage Stone Light) ----
     const STORAGE_KEY = 'portfolio-theme';
     const root = document.documentElement;
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -2320,7 +2400,7 @@
       const dark = isDarkActive();
       root.setAttribute('data-theme', dark ? 'dark' : 'light');
       const meta = document.getElementById('meta-theme-color');
-      if (meta) meta.setAttribute('content', dark ? '#0e1014' : '#f6f7f9');
+      if (meta) meta.setAttribute('content', dark ? '#0c1210' : '#f2f6f3');
       const moon = document.getElementById('theme-icon-moon');
       const sun = document.getElementById('theme-icon-sun');
       if (moon && sun) {
@@ -2367,7 +2447,7 @@
         isVisible = true;
       });
 
-      const interactives = 'a, button, summary, .nav-link, .nav-cta, .nav-theme-btn, .btn-primary, .btn-secondary, .social-icon-btn, .tech-badge, .view-details-btn, .modal-close';
+      const interactives = 'a, button, summary, .nav-link, .nav-cta, .nav-theme-btn, .cmd-trigger, .cmd-item, .btn-primary, .btn-secondary, .social-icon-btn, .tech-badge, .view-details-btn, .modal-close';
       document.addEventListener('mouseover', (e) => {
         if (e.target.closest(interactives)) document.body.classList.add('cursor-hover');
       });
@@ -2444,7 +2524,180 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeAllModals();
+      if (e.key === 'Escape') {
+        closeAllModals();
+        closeCmdPalette();
+      }
+    });
+
+    // ---- Active Nav Highlight on Scroll ----
+    const navSections = ['#top', '#experience', '#projects', '#about'];
+    const navLinks = Array.from(document.querySelectorAll('.floating-nav .nav-link'));
+
+    function updateActiveNav() {
+      const scrollY = window.scrollY + 180;
+      let currentId = '#top';
+      for (const id of navSections) {
+        if (id === '#top') continue;
+        const el = document.querySelector(id);
+        if (el && el.offsetTop <= scrollY) currentId = id;
+      }
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === currentId);
+      });
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+
+    // ---- Copy Email Button ----
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    if (copyEmailBtn) {
+      let copyTimer;
+      copyEmailBtn.addEventListener('click', () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText('raftywate@gmail.com').catch(() => {});
+        }
+        copyEmailBtn.textContent = 'Copied!';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => { copyEmailBtn.textContent = 'Copy email'; }, 2000);
+      });
+    }
+
+    // ---- Command Palette (Ctrl+K / Cmd+K) ----
+    const cmdBackdrop = document.getElementById('cmd-palette');
+    const cmdInput = document.getElementById('cmd-input');
+    const cmdList = document.getElementById('cmd-list');
+    const cmdOpenBtn = document.getElementById('cmd-open');
+    const cmdShortcutLabel = document.getElementById('cmd-shortcut-label');
+    if (cmdShortcutLabel && /Mac|iPhone|iPad/i.test(navigator.platform || '')) {
+      cmdShortcutLabel.textContent = '⌘K';
+    }
+
+    const COMMANDS = [
+      { label: 'Go to Experience', hint: '#experience', run: () => { location.hash = '#experience'; } },
+      { label: 'Go to Projects', hint: '#projects', run: () => { location.hash = '#projects'; } },
+      { label: 'Go to About & Education', hint: '#about', run: () => { location.hash = '#about'; } },
+      { label: 'Go to AI Systems Roadmap', hint: '#learning', run: () => { location.hash = '#learning'; } },
+      { label: 'Inspect ShardLink Architecture', hint: 'modal', run: () => {
+        const m = document.getElementById('modal-shardlink');
+        if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+      }},
+      { label: 'Inspect Compylr Architecture', hint: 'modal', run: () => {
+        const m = document.getElementById('modal-compylr');
+        if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+      }},
+      { label: 'Open Resume / CV', hint: 'pdf', run: () => {
+        if (window.__sendPortfolioAlert) window.__sendPortfolioAlert('resume_click');
+        window.open('https://drive.google.com/file/d/1x65TaKVVpKkmjh3DUDb0-S8IiPpO5V_s/view?usp=sharing', '_blank', 'noopener');
+      }},
+      { label: 'Copy Email (raftywate@gmail.com)', hint: 'clipboard', run: (btn) => {
+        if (navigator.clipboard) navigator.clipboard.writeText('raftywate@gmail.com').catch(() => {});
+        if (btn) {
+          const hint = btn.querySelector('.cmd-item-hint');
+          if (hint) hint.textContent = 'Copied!';
+        }
+        return false;
+      }},
+      { label: 'Open GitHub Profile', hint: 'github.com/raftywate', run: () => {
+        window.open('https://github.com/raftywate', '_blank', 'noopener');
+      }},
+      { label: 'Toggle Light / Dark Theme', hint: 'theme', run: () => {
+        const next = isDarkActive() ? 'light' : 'dark';
+        localStorage.setItem(STORAGE_KEY, next);
+        applyTheme();
+      }}
+    ];
+
+    let cmdFiltered = COMMANDS;
+    let cmdActiveIdx = 0;
+
+    function renderCmdList() {
+      if (!cmdList) return;
+      cmdList.innerHTML = '';
+      if (cmdFiltered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'cmd-empty';
+        empty.textContent = 'No matching commands.';
+        cmdList.appendChild(empty);
+        return;
+      }
+      cmdFiltered.forEach((cmd, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cmd-item' + (idx === cmdActiveIdx ? ' active' : '');
+        btn.innerHTML = `<span>${cmd.label}</span><span class="cmd-item-hint">${cmd.hint}</span>`;
+        btn.addEventListener('click', () => {
+          const shouldClose = cmd.run(btn);
+          if (shouldClose !== false) closeCmdPalette();
+        });
+        cmdList.appendChild(btn);
+      });
+    }
+
+    function openCmdPalette() {
+      if (!cmdBackdrop || !cmdInput) return;
+      closeAllModals();
+      cmdFiltered = COMMANDS;
+      cmdActiveIdx = 0;
+      cmdInput.value = '';
+      renderCmdList();
+      cmdBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => cmdInput.focus(), 10);
+    }
+
+    function closeCmdPalette() {
+      if (!cmdBackdrop || !cmdBackdrop.classList.contains('open')) return;
+      cmdBackdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    if (cmdOpenBtn) cmdOpenBtn.addEventListener('click', openCmdPalette);
+    if (cmdBackdrop) {
+      cmdBackdrop.addEventListener('click', (e) => {
+        if (e.target === cmdBackdrop) closeCmdPalette();
+      });
+    }
+
+    if (cmdInput) {
+      cmdInput.addEventListener('input', () => {
+        const q = cmdInput.value.trim().toLowerCase();
+        cmdFiltered = COMMANDS.filter((c) => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q));
+        cmdActiveIdx = 0;
+        renderCmdList();
+      });
+
+      cmdInput.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (cmdFiltered.length > 0) {
+            cmdActiveIdx = (cmdActiveIdx + 1) % cmdFiltered.length;
+            renderCmdList();
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (cmdFiltered.length > 0) {
+            cmdActiveIdx = (cmdActiveIdx - 1 + cmdFiltered.length) % cmdFiltered.length;
+            renderCmdList();
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const cmd = cmdFiltered[cmdActiveIdx];
+          if (cmd) {
+            const btn = cmdList ? cmdList.children[cmdActiveIdx] : null;
+            const shouldClose = cmd.run(btn);
+            if (shouldClose !== false) closeCmdPalette();
+          }
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdBackdrop && cmdBackdrop.classList.contains('open')) closeCmdPalette();
+        else openCmdPalette();
+      }
     });
 
     // ---- Hash Ring Nodes ----
@@ -2512,6 +2765,8 @@
           });
         } catch (_) { }
       }
+
+      window.__sendPortfolioAlert = sendAlert;
 
       try {
         const visitKey = 'portfolio-visit-alerted';
