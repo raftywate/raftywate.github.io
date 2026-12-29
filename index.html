@@ -987,7 +987,14 @@
 
     .profile-terminal-body {
       padding: 14px;
-      white-space: pre-wrap;
+    }
+
+    .t-line {
+      display: block;
+    }
+
+    .t-indent {
+      padding-left: 16px;
     }
 
     .t-key {
@@ -2036,13 +2043,14 @@
               <span class="terminal-dots"><span></span><span></span><span></span></span>
               <span>profile.json</span>
             </div>
-            <div class="profile-terminal-body"><span class="t-punct">{</span>
-              <span class="t-key">"role"</span>: <span class="t-str">"SDE @ LTM"</span>,
-              <span class="t-key">"focus"</span>: <span class="t-str">"Backend &amp; AI"</span>,
-              <span class="t-key">"city"</span>: <span class="t-str">"Bengaluru, IN"</span>,
-              <span class="t-key">"lc_solved"</span>: <span class="t-num">1540</span>,
-              <span class="t-key">"lc_rating"</span>: <span class="t-num">1734</span>
-              <span class="t-punct">}</span>
+            <div class="profile-terminal-body">
+              <div class="t-line"><span class="t-punct">{</span></div>
+              <div class="t-line t-indent"><span class="t-key">"role"</span>: <span class="t-str">"SDE @ LTM"</span>,</div>
+              <div class="t-line t-indent"><span class="t-key">"focus"</span>: <span class="t-str">"Backend &amp; AI"</span>,</div>
+              <div class="t-line t-indent"><span class="t-key">"city"</span>: <span class="t-str">"Bengaluru, IN"</span>,</div>
+              <div class="t-line t-indent"><span class="t-key">"lc_solved"</span>: <span class="t-num">1540</span>,</div>
+              <div class="t-line t-indent"><span class="t-key">"lc_rating"</span>: <span class="t-num">1734</span></div>
+              <div class="t-line"><span class="t-punct">}</span></div>
             </div>
           </div>
 
