@@ -990,10 +990,21 @@
       white-space: pre-wrap;
     }
 
-    .t-key { color: #7dd3fc; }
-    .t-str { color: #86efac; }
-    .t-num { color: #fcd34d; }
-    .t-punct { color: #64748b; }
+    .t-key {
+      color: #7dd3fc;
+    }
+
+    .t-str {
+      color: #86efac;
+    }
+
+    .t-num {
+      color: #fcd34d;
+    }
+
+    .t-punct {
+      color: #64748b;
+    }
 
     .about-name {
       font-size: 20px;
@@ -1676,7 +1687,7 @@
         </div>
 
         <h1>
-          Hi, I'm Abhishek — <span class="headline-muted">Backend Engineer at LTM.</span>
+          Hi, I'm Abhishek — <span class="headline-muted">Software Engineer at LTM.</span>
         </h1>
 
         <p class="hero-sub">
@@ -2026,12 +2037,13 @@
               <span>profile.json</span>
             </div>
             <div class="profile-terminal-body"><span class="t-punct">{</span>
-  <span class="t-key">"role"</span>: <span class="t-str">"SDE @ LTM"</span>,
-  <span class="t-key">"focus"</span>: <span class="t-str">"Backend &amp; AI"</span>,
-  <span class="t-key">"city"</span>: <span class="t-str">"Bengaluru, IN"</span>,
-  <span class="t-key">"lc_solved"</span>: <span class="t-num">1540</span>,
-  <span class="t-key">"lc_rating"</span>: <span class="t-num">1734</span>
-<span class="t-punct">}</span></div>
+              <span class="t-key">"role"</span>: <span class="t-str">"SDE @ LTM"</span>,
+              <span class="t-key">"focus"</span>: <span class="t-str">"Backend &amp; AI"</span>,
+              <span class="t-key">"city"</span>: <span class="t-str">"Bengaluru, IN"</span>,
+              <span class="t-key">"lc_solved"</span>: <span class="t-num">1540</span>,
+              <span class="t-key">"lc_rating"</span>: <span class="t-num">1734</span>
+              <span class="t-punct">}</span>
+            </div>
           </div>
 
           <div>
@@ -2555,7 +2567,7 @@
       let copyTimer;
       copyEmailBtn.addEventListener('click', () => {
         if (navigator.clipboard) {
-          navigator.clipboard.writeText('raftywate@gmail.com').catch(() => {});
+          navigator.clipboard.writeText('raftywate@gmail.com').catch(() => { });
         }
         copyEmailBtn.textContent = 'Copied!';
         clearTimeout(copyTimer);
@@ -2578,34 +2590,46 @@
       { label: 'Go to Projects', hint: '#projects', run: () => { location.hash = '#projects'; } },
       { label: 'Go to About & Education', hint: '#about', run: () => { location.hash = '#about'; } },
       { label: 'Go to AI Systems Roadmap', hint: '#learning', run: () => { location.hash = '#learning'; } },
-      { label: 'Inspect ShardLink Architecture', hint: 'modal', run: () => {
-        const m = document.getElementById('modal-shardlink');
-        if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
-      }},
-      { label: 'Inspect Compylr Architecture', hint: 'modal', run: () => {
-        const m = document.getElementById('modal-compylr');
-        if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
-      }},
-      { label: 'Open Resume / CV', hint: 'pdf', run: () => {
-        if (window.__sendPortfolioAlert) window.__sendPortfolioAlert('resume_click');
-        window.open('https://drive.google.com/file/d/1x65TaKVVpKkmjh3DUDb0-S8IiPpO5V_s/view?usp=sharing', '_blank', 'noopener');
-      }},
-      { label: 'Copy Email (raftywate@gmail.com)', hint: 'clipboard', run: (btn) => {
-        if (navigator.clipboard) navigator.clipboard.writeText('raftywate@gmail.com').catch(() => {});
-        if (btn) {
-          const hint = btn.querySelector('.cmd-item-hint');
-          if (hint) hint.textContent = 'Copied!';
+      {
+        label: 'Inspect ShardLink Architecture', hint: 'modal', run: () => {
+          const m = document.getElementById('modal-shardlink');
+          if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
         }
-        return false;
-      }},
-      { label: 'Open GitHub Profile', hint: 'github.com/raftywate', run: () => {
-        window.open('https://github.com/raftywate', '_blank', 'noopener');
-      }},
-      { label: 'Toggle Light / Dark Theme', hint: 'theme', run: () => {
-        const next = isDarkActive() ? 'light' : 'dark';
-        localStorage.setItem(STORAGE_KEY, next);
-        applyTheme();
-      }}
+      },
+      {
+        label: 'Inspect Compylr Architecture', hint: 'modal', run: () => {
+          const m = document.getElementById('modal-compylr');
+          if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        }
+      },
+      {
+        label: 'Open Resume / CV', hint: 'pdf', run: () => {
+          if (window.__sendPortfolioAlert) window.__sendPortfolioAlert('resume_click');
+          window.open('https://drive.google.com/file/d/1x65TaKVVpKkmjh3DUDb0-S8IiPpO5V_s/view?usp=sharing', '_blank', 'noopener');
+        }
+      },
+      {
+        label: 'Copy Email (raftywate@gmail.com)', hint: 'clipboard', run: (btn) => {
+          if (navigator.clipboard) navigator.clipboard.writeText('raftywate@gmail.com').catch(() => { });
+          if (btn) {
+            const hint = btn.querySelector('.cmd-item-hint');
+            if (hint) hint.textContent = 'Copied!';
+          }
+          return false;
+        }
+      },
+      {
+        label: 'Open GitHub Profile', hint: 'github.com/raftywate', run: () => {
+          window.open('https://github.com/raftywate', '_blank', 'noopener');
+        }
+      },
+      {
+        label: 'Toggle Light / Dark Theme', hint: 'theme', run: () => {
+          const next = isDarkActive() ? 'light' : 'dark';
+          localStorage.setItem(STORAGE_KEY, next);
+          applyTheme();
+        }
+      }
     ];
 
     let cmdFiltered = COMMANDS;
