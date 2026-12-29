@@ -24,11 +24,12 @@
   <meta name="twitter:description"
     content="Backend engineer from Bengaluru building distributed systems and scalable backend architecture.">
 
-  <!-- FOUC fix: apply saved theme before first paint -->
+  <!-- FOUC fix: always follow device theme on fresh open unless toggled in this session -->
   <script>
     (function () {
-      var s = localStorage.getItem('portfolio-theme') || 'system';
-      var dark = s === 'dark' || (s === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var s = null;
+      try { s = sessionStorage.getItem('portfolio-theme'); } catch (_) {}
+      var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     })();
   </script>
@@ -255,11 +256,26 @@
     @media (max-width: 640px) {
       .floating-nav-wrap {
         top: auto;
-        bottom: 14px;
+        bottom: 12px;
       }
 
       .hero {
-        padding: 58px 0 44px;
+        padding: 36px 0 40px;
+      }
+
+      .hero-top-row {
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .tech-badges {
+        margin-top: 20px;
+        gap: 6px;
+      }
+
+      .tech-badge {
+        padding: 5px 9px;
+        font-size: 12px;
       }
     }
 
@@ -373,7 +389,8 @@
     .status-meta {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 7px;
       font-family: var(--mono);
       font-size: 12px;
       color: var(--muted);
@@ -381,6 +398,7 @@
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
+      max-width: 100%;
     }
 
     .status-meta-dot {
@@ -388,6 +406,19 @@
       height: 6px;
       border-radius: 50%;
       background: var(--green);
+      flex-shrink: 0;
+    }
+
+    .status-time {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 520px) {
+      .status-meta {
+        font-size: 11px;
+        padding: 4px 10px;
+        gap: 5px;
+      }
     }
 
     h1 {
@@ -1689,7 +1720,9 @@
           </div>
           <div class="status-meta">
             <span class="status-meta-dot"></span>
-            open to SDE-1 roles · Bengaluru, India · <span id="ist-clock">--:--</span> IST
+            <span>Open to SDE-1 · Bengaluru</span>
+            <span aria-hidden="true">·</span>
+            <span class="status-time"><span id="ist-clock">--:--</span> IST</span>
           </div>
         </div>
 
@@ -2406,14 +2439,22 @@
   </div>
 
   <script>
-    // ---- Theme Toggle (Midnight Pine Dark / Sage Stone Light) ----
+    // ---- Theme Toggle (Midnight Pine Dark / Sage Stone Light, device default) ----
     const STORAGE_KEY = 'portfolio-theme';
     const root = document.documentElement;
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
 
+    function getSessionTheme() {
+      try { return sessionStorage.getItem(STORAGE_KEY); } catch (_) { return null; }
+    }
+
+    function setSessionTheme(val) {
+      try { sessionStorage.setItem(STORAGE_KEY, val); } catch (_) {}
+    }
+
     function isDarkActive() {
-      const pref = localStorage.getItem(STORAGE_KEY) || 'system';
-      return pref === 'dark' || (pref === 'system' && mq.matches);
+      const pref = getSessionTheme();
+      return pref ? pref === 'dark' : mq.matches;
     }
 
     function applyTheme() {
@@ -2482,13 +2523,13 @@
     if (themeBtn) {
       themeBtn.addEventListener('click', () => {
         const next = isDarkActive() ? 'light' : 'dark';
-        localStorage.setItem(STORAGE_KEY, next);
+        setSessionTheme(next);
         applyTheme();
       });
     }
 
     mq.addEventListener('change', () => {
-      if ((localStorage.getItem(STORAGE_KEY) || 'system') === 'system') applyTheme();
+      if (!getSessionTheme()) applyTheme();
     });
 
     // ---- Live IST clock ----
@@ -2634,7 +2675,7 @@
       {
         label: 'Toggle Light / Dark Theme', hint: 'theme', run: () => {
           const next = isDarkActive() ? 'light' : 'dark';
-          localStorage.setItem(STORAGE_KEY, next);
+          setSessionTheme(next);
           applyTheme();
         }
       }
